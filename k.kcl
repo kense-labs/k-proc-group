@@ -1,6 +1,6 @@
 package {
     name = "proc_group"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0125 K 进程组管理 (基础库 / 进程管理)"
