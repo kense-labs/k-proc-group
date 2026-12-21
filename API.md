@@ -1,11 +1,20 @@
-# 进程组管理接口草案
+# 进程组管理接口
 
-建议导入名为 `proc_group`。以下为讨论用伪签名，未承诺 K ABI。
+导入名为 `proc_group`。
 
-```text
-signal_group(input, options) -> Result
-group_diagnostic(error) -> Diagnostic
-```
+## 公开类型与函数
+
+- `struct Group { ids: i64[32] = [0; 32], n: i64 = 0, closed: bool = false }`
+- `group_diagnostic(g: Group&, id: i64) -> const u8[:]` — 校验成员句柄是否可加入进程组，合法返回空串。
+- `contains(g: Group&, id: i64) -> bool` — 判断句柄 `id` 是否在进程组中。
+- `add(g: Group&, id: i64) -> bool` — 将未重复且合法的进程句柄加入进程组。
+- `remove(g: Group&, id: i64) -> bool` — 从未关闭的进程组中移除指定句柄。
+- `count(g: Group&) -> i64` — 返回当前进程组内成员数量。
+- `is_closed(g: Group&) -> bool` — 判断进程组是否已回收关闭。
+- `signal_group(g: Group&, sig: i32) -> i64` — 向进程组内所有成员发送指定信号（1..31），返回成功发送数。
+- `terminate_group(g: Group&) -> i64` — 向进程组广播 `SIGTERM` (15)。
+- `kill_group(g: Group&) -> i64` — 向进程组广播 `SIGKILL` (9)。
+- `reap(g: Group&) -> i64` — 回收并关闭组内所有子进程，标记进程组为已关闭。
 
 | 契约 | 含义 |
 | --- | --- |
