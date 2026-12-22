@@ -2,7 +2,7 @@
   "scope": "最多 32 个已接管子进程，逐句柄发信号并统一回收。未使用系统 PGID，不包含未登记的后代。",
   "domain": "枚举三次登记零、负数或两个正句柄，与去重参考模型对照。模型中虚拟句柄不发信号。",
   "mutant": [
-    "    for i in g.n { if g.ids[i] == id { return \"duplicate\"; } } return \"\";",
-    "    for i in g.n { if g.ids[i] != id { return \"duplicate\"; } } return \"\";"
+    "for i in g.n { if g.ids[i & 31] == id { return \"duplicate\"; } }",
+    "for i in g.n { if g.ids[i & 31] != id { return \"duplicate\"; } }"
   ]
 }
