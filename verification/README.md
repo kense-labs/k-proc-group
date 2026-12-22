@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `0b5015ca059121e5544098264ec07808bac9f6f3`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6aeb6473297387ca507ac403540835a5921b04c0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为最多 32 个已接管子进程，逐句柄发信号并统一回收。未使用系统 PGID，不包含未登记的后代。
 - [独立判据及枚举](model.k) 生成 192 个观察值，期望为真的有 74 个，为假的有 118 个。
 - 输入边界为枚举三次登记零、负数或两个正句柄，与去重参考模型对照。模型中虚拟句柄不发信号。
-- 契约文件 SHA-256 为 `c96c3bded6361fb2b9d725e3445490ed3733d662f8ecc352e9ade25e2cd766e3`。
+- 契约文件 SHA-256 为 `ff98784527a493db6d747d14f5e2f9c3fd3ebd9123304cfdf2c044e2207e110e`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    for i in g.n { if g.ids[i] == id { return "duplicate"; } } return "";` 改为 `    for i in g.n { if g.ids[i] != id { return "duplicate"; } } return "";` 后，第 31 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `for i in g.n { if g.ids[i & 31] == id { return "duplicate"; } }` 改为 `for i in g.n { if g.ids[i & 31] != id { return "duplicate"; } }` 后，第 31 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
